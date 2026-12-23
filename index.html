@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lava Car Gente Fina</title>
+  <link rel="icon" type="" href="./Sem-Título-3.jpg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --gold: #D6A52B;
+      --gold-light: #F4D477;
+      --black: #080808;
+      --card: #171717;
+      --white: #ffffff;
+      --gray: #c5c5c5;
+      --charger: url("./ford-mustang-electric-by-charge-2022-capa.jpg");
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    header {
+      background: #050505;
+      border-bottom: 1px solid #9b741e;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--gold-light);
+      font-size: 25px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      display: block;
+      color: white;
+      font-size: 12px;
+      letter-spacing: 4px;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    /* TELA INICIAL */
+
+    .hero {
+      min-height: 600px;
+      padding: 80px 8%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0,0,0,.96) 0%,
+          rgba(0,0,0,.78) 38%,
+          rgba(0,0,0,.25) 100%
+        ),
+        var(--charger) center 55% / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 570px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .subtitle {
+      color: var(--gold-light);
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+      display: block;
+      font-style: italic;
+    }
+
+    .hero p {
+      color: #eeeeee;
+      line-height: 1.8;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: linear-gradient(135deg, #F4D477, #B78015);
+      color: #080808;
+      text-decoration: none;
+      padding: 14px 25px;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: .5px;
+      border: none;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 31px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: var(--gold-light);
+    }
+
+    .gold-line {
+      width: 75px;
+      height: 3px;
+      background: var(--gold);
+      margin: 18px auto 25px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 38px;
+      line-height: 1.7;
+    }
+
+    /* SERVIÇOS */
+
+    #servicos {
+      background: #080808;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .service {
+      background: #171717;
+      border: 1px solid #393020;
+      border-radius: 7px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .service img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-content {
+      padding: 23px;
+      min-height: 165px;
+    }
+
+    .service h3 {
+      color: var(--gold-light);
+      margin-bottom: 15px;
+      font-size: 19px;
+    }
+
+    .service p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* SOBRE */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      background:
+        linear-gradient(rgba(8,8,8,.92), rgba(8,8,8,.94)),
+        var(--charger) center / cover;
+    }
+
+    .about h2 {
+      font-size: 32px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .about h2 span {
+      color: var(--gold-light);
+    }
+
+    .about p {
+      color: var(--gray);
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .about img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+    }
+
+    /* VALORES */
+
+    .prices {
+      padding: 38px 8%;
+      text-align: center;
+      background: #111111;
+      border-top: 1px solid #443419;
+      border-bottom: 1px solid #443419;
+    }
+
+    .prices h2 {
+      font-size: 23px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .prices h2 span {
+      color: var(--gold-light);
+    }
+
+    .prices p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .prices .button {
+      padding: 12px 23px;
+      font-size: 13px;
+    }
+
+    /* ENDEREÇO */
+
+    .location {
+      background: #111111;
+      text-align: center;
+      border-top: 1px solid #443419;
+    }
+
+    .location p {
+      color: var(--gray);
+      line-height: 1.9;
+      margin: 22px 0;
+    }
+
+    /* AGENDAMENTO */
+
+    .form-box {
+      max-width: 550px;
+      margin: 35px auto 0;
+      text-align: left;
+    }
+
+    .form-box label {
+      display: block;
+      margin: 16px 0 9px;
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+
+    .form-box input,
+    .form-box select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #66501f;
+      border-radius: 4px;
+      background: #171717;
+      color: white;
+      font-size: 15px;
+    }
+
+    .form-box input:focus,
+    .form-box select:focus {
+      outline: 1px solid var(--gold);
+    }
+
+    .form-box button {
+      width: 100%;
+      margin-top: 25px;
+      font-size: 15px;
+    }
+
+    footer {
+      background: #050505;
+      border-top: 1px solid #9b741e;
+      padding: 30px 8%;
+      text-align: center;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+      font-size: 18px;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 1000px) {
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding: 65px 6%;
+        background-position: 60% center;
+      }
+
+      .hero h1 {
+        font-size: 35px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .service img {
+        height: 220px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .about img {
+        height: 240px;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      Lava Car
+      <span>Gente Fina</span>
+    </div>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#valores">Valores</a>
+      <a href="#endereco">Endereço</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- TELA INICIAL -->
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+
+        <p class="subtitle">LAVA CAR GENTE FINA</p>
+
+        <h1>
+          Seu carro merece
+          <span>esse cuidado!</span>
+        </h1>
+
+        <p>
+          Lavagem e cuidado automotivo com atenção
+          aos detalhes. Deixe seu veículo limpo e bem cuidado!
+        </p>
+
+        <a class="button"
+           href="https://wa.me/5546999338547?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20lavagem."
+           target="_blank">
+          AGENDAR PELO WHATSAPP
+        </a>
+
+      </div>
+    </section>
+
+    <!-- NOSSOS SERVIÇOS: QUATRO CARTÕES -->
+
+    <section id="servicos">
+
+      <h2 class="section-title">
+        Nossos <span>serviços</span>
+      </h2>
+
+      <div class="gold-line"></div>
+
+      <p class="section-subtitle">
+        Cuidado especial para seu veículo.
+      </p>
+
+      <div class="services">
+
+        <div class="service">
+          <img
+            src="./ps-charger-6.jpg"
+            alt="Lavagem simples de automóvel">
+
+          <div class="service-content">
+            <h3>Lavagem simples</h3>
+            <p>
+              Limpeza externa e remoção da sujeira do dia a dia.
+            </p>
+          </div>
+        </div>
+
+        <div class="service">
+          <img
+            src="./1967-chevrolet-camaro-2.webp"
+            alt="Lavagem completa de automóvel">
+
+          <div class="service-content">
+            <h3>Lavagem completa</h3>
+            <p>
+              Limpeza interna e externa para deixar tudo renovado.
+            </p>
+          </div>
+        </div>
+
+        <div class="service">
+          <img
+            src="./Sem-Título-3.jpg"
+            alt="Carro com acabamento automotivo">
+
+          <div class="service-content">
+            <h3>Lavagem premium</h3>
+            <p>
+              Cuidado especial com a aparência e os detalhes.
+            </p>
+          </div>
+        </div>
+
+        <div class="service">
+          <img
+            src="./57b7ab210e2163719703c9f9interior-do-dodge-charger-rt-testado-pela-revista-quatro-rodas.webp"
+            alt="Limpeza interna de veículo">
+
+          <div class="service-content">
+            <h3>Limpeza interna</h3>
+            <p>
+              Mais cuidado com o interior e o conforto do veículo.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+
+    <section class="about" id="sobre">
+
+      <div>
+        <h2>
+          Lava Car <span>Gente Fina</span>
+        </h2>
+
+        <div class="gold-line" style="margin-left: 0;"></div>
+
+        <p>
+          O Lava Car Gente Fina oferece serviços de lavagem
+          e limpeza automotiva em Pato Branco.
+          Nosso objetivo é cuidar do seu veículo com atenção,
+          dedicação e um atendimento de qualidade.
+        </p>
+      </div>
+
+      <img
+        src="./dodge-super-charger-1968-concept-2018-capa.jpg"
+        alt="Serviço de lavagem automotiva">
+
+    </section>
+
+    <!-- VALORES -->
+
+    <section class="prices" id="valores">
+
+      <h2>
+        Consulte nossos <span>valores</span>
+      </h2>
+
+      <p>
+        Chame no WhatsApp e consulte os valores das lavagens disponíveis.
+      </p>
+
+      <a class="button"
+         href="https://wa.me/5546999338547?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20valores%20das%20lavagens."
+         target="_blank">
+        CONSULTAR VALORES
+      </a>
+
+    </section>
+
+    <!-- ENDEREÇO -->
+
+    <section class="location" id="endereco">
+
+      <h2 class="section-title">
+        Nosso <span>endereço</span>
+      </h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Rua Antônio Domenico, nº 72<br>
+        Bairro Sudoeste<br>
+        Pato Branco – PR
+      </p>
+<a class="button"
+   href="https://maps.app.goo.gl/S4UKza9ZMLc37hnh9?g_st=ic"
+   target="_blank"
+   rel="noopener noreferrer">
+  VER LOCALIZAÇÃO
+</a>
+
+    </section>
+
+    <!-- AGENDAMENTO -->
+
+    <section id="contato">
+
+      <h2 class="section-title">
+        Agende sua <span>lavagem</span>
+      </h2>
+
+      <div class="gold-line"></div>
+
+      <p class="section-subtitle">
+        Informe seu nome e o serviço desejado.
+      </p>
+
+      <div class="form-box">
+
+        <form id="formAgendamento">
+
+          <label for="nome">Seu nome</label>
+
+          <input
+            type="text"
+            id="nome"
+            placeholder="Digite seu nome"
+            required>
+
+          <label for="servico">Serviço desejado</label>
+
+          <select id="servico" required>
+            <option value="">Selecione um serviço</option>
+            <option>Lavagem simples</option>
+            <option>Lavagem completa</option>
+            <option>Lavagem premium</option>
+            <option>Limpeza interna</option>
+          </select>
+
+          <button class="button" type="submit">
+            ENVIAR PELO WHATSAPP
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>LAVA CAR GENTE FINA</strong>
+    <p>Rua Antônio Domenico, nº 72 - Pato Branco/PR</p>
+    <p>WhatsApp: (46) 99933-8547</p>
+  </footer>
+
+  <script>
+    document
+      .getElementById("formAgendamento")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const nome = document.getElementById("nome").value;
+        const servico = document.getElementById("servico").value;
+
+        const mensagem =
+          `Olá! Meu nome é ${nome} e gostaria de agendar uma ${servico}. Poderia me informar os horários disponíveis?`;
+
+        const link =
+          "https://wa.me/5546999338547?text=" +
+          encodeURIComponent(mensagem);
+
+        window.open(link, "_blank");
+      });
+  </script>
+
+</body>
+</html>
+
+
+
